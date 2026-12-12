@@ -1,6 +1,10 @@
 # Al Saf Auto Electrical & A/C Repair
 
-Static website for the car A/C and auto electrical repair workshop at 33 Abu Bakr Al Razi Street, Al Musalla, Kalba, Sharjah.
+Static website for the workshop at 33 Abu Bakr Al Razi Street, Al Musalla, Kalba, Sharjah. The production origin is `https://al-saf-auto.vercel.app`.
+
+The **Airflow** redesign pairs full-screen workshop photographs with ultramarine, midnight and yellow. Teko 570 sets the headings and Onest 450 sets the body text. The three yellow vanes mark the header. The Big Wordmark footer folds the navigation into three groups on phones.
+
+**The owner has not confirmed WhatsApp on 055 856 7839.** The call and WhatsApp links both use the verified workshop phone number. Each WhatsApp link opens a message about the current page or service.
 
 ## Site pages
 
@@ -19,9 +23,11 @@ Static website for the car A/C and auto electrical repair workshop at 33 Abu Bak
 
 ## Vercel deployment
 
-Import the repository using the Other framework preset. Use the repository root as the project directory, leave the install and build commands empty, and serve the output from `.`. Vercel uses `404.html` for missing pages.
+Choose the **Other** preset for a static site. Set the project root and output directory to `.`. Leave the install and build commands empty. The HTML, CSS, JavaScript, fonts and pictures are ready to serve. The QA tools run separately.
 
-The site origin is `https://al-saf-auto.vercel.app`. When the domain changes, run the command below before deployment. It updates the page metadata, crawler files and origin in this document.
+Home uses the canonical path `/`. All other pages keep the `.html` extension. The sitemap lists those ten URLs. Vercel serves `404.html` with root-relative assets and links at any missing path. The error page uses `noindex`.
+
+To switch domains, substitute the new origin in the command below. The script reads the home canonical and updates the HTML, social preview URLs, sitemap, robots file and this README.
 
 ```sh
 node scripts/set-site-url.mjs https://real-domain
@@ -31,10 +37,24 @@ node scripts/set-site-url.mjs https://real-domain
 
 Each photo uses responsive WebP candidates with `srcset`, `sizes`, alt text and explicit width and height. Each photo hero has a matching responsive preload. The preload and image both use `fetchpriority="high"`. Images below the hero use `loading="lazy"` and `decoding="async"`.
 
-Each page preloads the two above-the-fold self-hosted WOFF2 fonts. Both faces use `font-display: swap`. The pages share one stylesheet and defer the site script.
+Each page preloads both local WOFF2 fonts with `crossorigin` and uses `font-display: swap`. The pages share `site.css` and defer `site.js`. The fonts and favicon have long cache lifetimes. When replacing them, update the version query in the HTML and any matching CSS URLs together.
 
-Run `node qa/check.mjs`, `node qa/sloplint.mjs` and `node qa/lh.mjs` with the shared QA dependencies and Chrome available. Mobile Lighthouse reports in `lighthouse/` record performance and cumulative layout shift for each content page.
+## Local checks
+
+Run from the repository root with Chrome, Hallmark and the QA dependencies in `qa/node_modules` (`playwright-core`, `puppeteer-core`, `lighthouse` and `chrome-launcher`). Set `CHROME_PATH` if needed. The brightness check also uses Pillow and NumPy.
+
+```sh
+node qa/sloplint.mjs
+node qa/check.mjs
+python3 qa/contrast.py
+node qa/hero-contrast.mjs
+node qa/hero-brightness.mjs
+node qa/lh.mjs
+node qa/shots.mjs
+```
+
+The layout and lint checks include `404.html`. The layout check tests widths of 360, 390 and 430 px and a missing URL several directories deep. Mobile Lighthouse reports cover the ten content pages. Reports and screenshots go to `qa/reports/` and Hallmark captures go to `.hallmark/shots/`. Both directories are ignored by Git.
 
 ## Workshop details
 
-The owner still needs to confirm the WhatsApp number **055 856 7839**. The Google rating could not be read live. The closing section links to “Read our reviews on Google” and displays no star rating. Images labelled “Style inspiration” illustrate the services and do not depict the client’s work.
+The site links to reviews without displaying a star rating. Photos labelled “Style inspiration” illustrate the services.

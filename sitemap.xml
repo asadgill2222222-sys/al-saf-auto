@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://al-saf-auto.vercel.app/about.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/contact.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/faq.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/how-a-visit-works.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/services/auto-electrical.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/services/car-ac.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/services.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/the-workshop.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://al-saf-auto.vercel.app/what-to-tell-us.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://al-saf-auto.vercel.app/</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/services.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/services/car-ac.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/services/auto-electrical.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/how-a-visit-works.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/what-to-tell-us.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/the-workshop.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/about.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/faq.html</loc></url>
+  <url><loc>https://al-saf-auto.vercel.app/contact.html</loc></url>
 </urlset>

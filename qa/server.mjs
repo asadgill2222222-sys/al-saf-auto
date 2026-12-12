@@ -1,44 +1,50 @@
 import http from 'node:http';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { mkdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
-async function htmlPages(directory = '') {
-  const entries = await readdir(path.join(root, directory), {withFileTypes:true});
-  return entries.filter(entry => entry.isFile() && entry.name.endsWith('.html'))
-    .map(entry => path.posix.join(directory, entry.name)).sort();
-}
+export const reports = fileURLToPath(new URL('./reports/', import.meta.url));
+await mkdir(reports, {recursive:true});
 
-const topLevel = (await htmlPages()).filter(page => page !== '404.html');
-let services = [];
-try {
-  services = await htmlPages('services');
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-// The empty route tests the public directory entry independently of index.html.
-export const pages = [...(topLevel.includes('index.html') ? [''] : []), ...topLevel, ...services];
-export const artifactName = route => route ? route.replace(/\.html$/, '').replaceAll('/', '-') : 'root';
-export const executablePath = '/usr/bin/google-chrome';
-const mime = {html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',avif:'image/avif',webp:'image/webp',woff2:'font/woff2',svg:'image/svg+xml',png:'image/png',json:'application/json',jpg:'image/jpeg'};
+export const pages = [
+  'index.html',
+  'services.html',
+  'services/car-ac.html',
+  'services/auto-electrical.html',
+  'how-a-visit-works.html',
+  'what-to-tell-us.html',
+  'the-workshop.html',
+  'about.html',
+  'faq.html',
+  'contact.html',
+];
+export const artifactName = route => route.replace(/\.html$/, '').replaceAll('/', '-');
+export const executablePath = process.env.CHROME_PATH || '/usr/bin/google-chrome';
+const published = new Set([...pages, '404.html', 'site.css', 'site.js', 'favicon.svg', 'robots.txt', 'sitemap.xml']);
+const mime = {
+  html:'text/html; charset=utf-8', css:'text/css', js:'text/javascript', txt:'text/plain',
+  xml:'application/xml', webp:'image/webp', woff2:'font/woff2', svg:'image/svg+xml', jpg:'image/jpeg',
+};
 
 export async function serve() {
+  const missing = await readFile(path.join(root, '404.html'));
   const server = http.createServer(async (req, res) => {
     try {
-      const url = new URL(req.url, 'http://localhost');
-      const file = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
-      const relative = path.relative(root, file);
-      if (!/^(?:(?:services\/)?[\w-]+\.html|site\.(?:css|js)|favicon\.svg|fonts\/[\w-]+\.woff2|images\/[\w-]+\.(?:webp|jpg|json))$/.test(relative)) {
+      const {pathname} = new URL(req.url, 'http://localhost');
+      const name = pathname === '/' ? 'index.html' : decodeURIComponent(pathname.slice(1));
+      if (!published.has(name) && !/^(?:fonts\/[\w-]+\.woff2|images\/[\w-]+\.(?:webp|jpg))$/.test(name)) {
         throw Error('Outside published site');
       }
+      const file = path.join(root, name);
       const info = await stat(file);
       if (!info.isFile()) throw Error('Expected a file');
       const data = req.method === 'HEAD' ? undefined : await readFile(file);
-      res.writeHead(200, {'content-type':mime[path.extname(file).slice(1)] || 'application/octet-stream', 'content-length':info.size});
+      res.writeHead(200, {'content-type':mime[path.extname(file).slice(1)], 'content-length':info.size});
       res.end(data);
     } catch {
-      res.writeHead(404).end();
+      res.writeHead(404, {'content-type':mime.html, 'content-length':missing.length});
+      res.end(req.method === 'HEAD' ? undefined : missing);
     }
   });
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));

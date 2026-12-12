@@ -17,10 +17,7 @@ def luminance(hex_value):
     return sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722)))
 
 
-pairs = [
-    (token, token, "paper primer mint", 4.5)
-    for token in ("ink", "soft", "rust")
-] + [("Light text", token, "ink", 4.5) for token in ("paper",)]
+pairs = [("Body","ink","paper sun",4.5),("Titles","blue","paper",4.5),("Reversed","white","blue ink",4.5),("Highlight","sun","blue ink",4.5)]
 rows = [
     "# workshop palette contrast",
     "",
@@ -38,9 +35,10 @@ for role, fg, surfaces, needs in pairs:
         rows.append(
             f"| {role} | {fg} {colors[fg]} | {bg} {colors[bg]} | {ratio:.2f}:1 | {needs}:1 | {'Yes' if ratio >= needs else 'No'} |"
         )
-names = {"rust":"deep rust","primer":"primer grey"}
 ratio, fg, bg = lowest
-rows += ["", f"Lowest specified text pair: {names.get(fg,fg)} on {names.get(bg,bg)}, {ratio:.2f}:1."]
-(site / "contrast.md").write_text("\n".join(rows) + "\n")
+rows += ["", f"Lowest specified text pair: {fg} on {bg}, {ratio:.2f}:1."]
+reports = Path(__file__).resolve().parent / "reports"
+reports.mkdir(exist_ok=True)
+(reports / "contrast.md").write_text("\n".join(rows) + "\n")
 print("\n".join(rows))
 raise SystemExit(int(failed))

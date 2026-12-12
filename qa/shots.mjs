@@ -2,12 +2,12 @@ import { dependency } from './dependencies.mjs';
 import path from 'node:path';
 import { mkdir } from 'node:fs/promises';
 const { chromium } = (await dependency('playwright-core')).default;
-import { root, pages, serve, mobile, executablePath, artifactName } from './server.mjs';
+import { reports, pages, serve, mobile, executablePath, artifactName } from './server.mjs';
 
 const routes = process.argv.slice(2);
-const targets = routes.length ? routes : pages.filter(Boolean);
-if (targets.some(route => !pages.includes(route))) throw Error('Unknown screenshot route');
-const out = path.join(root,'screenshots');
+const targets = routes.length ? routes : pages;
+if (targets.some(route => !pages.includes(route) && route !== '404.html')) throw Error('Unknown screenshot route');
+const out = path.join(reports,'screenshots');
 await mkdir(out,{recursive:true});
 const {server,origin}=await serve();
 let browser;
