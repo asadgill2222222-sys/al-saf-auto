@@ -5,40 +5,61 @@ import re
 
 site = Path(__file__).resolve().parents[1]
 root = re.search(r":root\s*\{([^}]+)", (site / "site.css").read_text())[1]
-colors = dict(re.findall(r"--([\w-]+):\s*(#[\da-fA-F]{6})\s*;", root))
+colors = {
+    name: tuple(map(int, channels.split()))
+    for name, channels in re.findall(r"--([\w-]+):\s*rgb\((\d+ \d+ \d+)\)", root)
+}
+alphas = dict(re.findall(r"--(mast-\w+):\s*rgb\([\d ]+/\s*([\d.]+)\)", root))
 
-for key, r, g, b in re.findall(r"--([\w-]+):\s*rgb\((\d+) (\d+) (\d+)\)", root):
-    colors[key] = "#%02X%02X%02X" % (int(r), int(g), int(b))
 
-
-def luminance(hex_value):
-    rgb = [int(hex_value[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+def luminance(channels):
+    rgb = [v / 255 for v in channels]
     linear = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb]
     return sum(v * w for v, w in zip(linear, (0.2126, 0.7152, 0.0722)))
 
 
-pairs = [("Body","ink","paper sun",4.5),("Titles","blue","paper",4.5),("Reversed","white","blue ink",4.5),("Highlight","sun","blue ink",4.5)]
+pairs = [
+    ("Headings, links, menu and WhatsApp", "ink", "paper steel"),
+    ("Secondary copy, steps and menu hover", "graphite", "paper steel"),
+    ("Link underlines", "accent", "paper steel"),
+    ("Reversed text and links", "paper", "ink graphite"),
+    ("404 links, footer labels, arrows and underlines", "light-steel", "ink graphite"),
+    ("WhatsApp hover", "ink", "light-steel"),
+    ("Floating WhatsApp icon", "paper", "accent"),
+]
 rows = [
-    "# workshop palette contrast",
+    "# Workshop palette contrast",
     "",
     "| Element | FG | BG | Ratio | Needs | Pass |",
     "|---|---|---|---:|---:|---|",
 ]
-failed = False
-lowest = (float("inf"), "", "")
-for role, fg, surfaces, needs in pairs:
+results = []
+
+
+def measure(role, fg, bg, needs=4.5, alpha=1):
+    composite = tuple(round(a * alpha + b * (1 - alpha)) for a, b in zip(colors[fg], colors[bg]))
+    low, high = sorted(map(luminance, (composite, colors[bg])))
+    ratio = (high + 0.05) / (low + 0.05)
+    results.append((ratio, needs, fg, bg))
+    foreground = fg + " #%02X%02X%02X" % colors[fg]
+    background = bg + " #%02X%02X%02X" % colors[bg]
+    if alpha != 1:
+        foreground += f" at {alpha:.0%}"
+    rows.append(
+        f"| {role} | {foreground} | {background} | {ratio:.2f}:1 | {needs:g}:1 | {'Yes' if ratio >= needs else 'No'} |"
+    )
+
+
+for role, fg, surfaces in pairs:
     for bg in surfaces.split():
-        low, high = sorted(map(luminance, (colors[fg], colors[bg])))
-        ratio = (high + 0.05) / (low + 0.05)
-        lowest = min(lowest, (ratio, fg, bg))
-        failed |= ratio < needs
-        rows.append(
-            f"| {role} | {fg} {colors[fg]} | {bg} {colors[bg]} | {ratio:.2f}:1 | {needs}:1 | {'Yes' if ratio >= needs else 'No'} |"
-        )
-ratio, fg, bg = lowest
-rows += ["", f"Lowest specified text pair: {fg} on {bg}, {ratio:.2f}:1."]
+        measure(role, fg, bg)
+for point in ("top", "base"):
+    measure("Large footer wordmark, " + point, "light-steel", "graphite", 3, float(alphas["mast-" + point]))
+
+ratio, _, fg, bg = min(result for result in results if result[1] == 4.5)
+rows += ["", f"The lowest standard pair is {fg} on {bg} at {ratio:.2f}:1."]
 reports = Path(__file__).resolve().parent / "reports"
 reports.mkdir(exist_ok=True)
 (reports / "contrast.md").write_text("\n".join(rows) + "\n")
 print("\n".join(rows))
-raise SystemExit(int(failed))
+raise SystemExit(int(any(ratio < needs for ratio, needs, _, _ in results)))

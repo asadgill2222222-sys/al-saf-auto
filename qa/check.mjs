@@ -80,7 +80,7 @@ async function inspectReferences({file, pages, siteOrigin}) {
   checkTag('link[rel="canonical"]', 'href', canonical);
   const description = document.querySelector('meta[name="description"]')?.content;
   const meta = {
-    'description':description, 'theme-color':'#243be7', 'og:type':'website', 'og:locale':'en_AE',
+    'description':description, 'theme-color':'#0F172A', 'og:type':'website', 'og:locale':'en_AE',
     'og:site_name':'Al Saf Auto Electrical & A/C Repair', 'og:title':document.title,
     'og:description':description, 'og:url':canonical, 'og:image':preview,
     'og:image:width':'1200', 'og:image:height':'630', 'og:image:alt':undefined,

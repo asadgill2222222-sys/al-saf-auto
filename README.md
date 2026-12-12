@@ -2,7 +2,7 @@
 
 Static website for the workshop at 33 Abu Bakr Al Razi Street, Al Musalla, Kalba, Sharjah. The production origin is `https://al-saf-auto.vercel.app`.
 
-The **Airflow** redesign pairs full-screen workshop photographs with ultramarine, midnight and yellow. Teko 570 sets the headings and Onest 450 sets the body text. The three yellow vanes mark the header. The Big Wordmark footer folds the navigation into three groups on phones.
+The **Airflow** redesign pairs full-screen workshop photographs with a calm palette of off-white, cool steel and midnight navy. Three off-white vanes mark the header. Steel blue accents the links and floating WhatsApp button. Teko 570 sets the headings and Onest 450 sets the body text. On phones, the graphite Big Wordmark footer groups the links into three expandable sections above the fading light steel name.
 
 **The owner has not confirmed WhatsApp on 055 856 7839.** The call and WhatsApp links both use the verified workshop phone number. Each WhatsApp link opens a message about the current page or service.
 
@@ -37,7 +37,9 @@ node scripts/set-site-url.mjs https://real-domain
 
 Each photo uses responsive WebP candidates with `srcset`, `sizes`, alt text and explicit width and height. Each photo hero has a matching responsive preload. The preload and image both use `fetchpriority="high"`. Images below the hero use `loading="lazy"` and `decoding="async"`.
 
-Each page preloads both local WOFF2 fonts with `crossorigin` and uses `font-display: swap`. The pages share `site.css` and defer `site.js`. The fonts and favicon have long cache lifetimes. When replacing them, update the version query in the HTML and any matching CSS URLs together.
+Each page preloads both local WOFF2 fonts with `crossorigin` and uses `font-display: swap`. The pages share one stylesheet, `site.css`, and defer `site.js`.
+
+Vercel caches images, fonts and the favicon for one year. When an asset changes, use the first eight characters of its SHA-256 hash as the `?v=` value in all matching URLs, including preloads and CSS. The 1200 × 630 WhatsApp preview keeps the same absolute URL without a query in Open Graph and Twitter tags. Cached previews may take time to refresh.
 
 ## Local checks
 

@@ -2,21 +2,48 @@
 
 ## Airflow
 
-A Kalba motoring magazine built around the driver’s view. Three swept yellow vanes sit beside the name, echoing an air vent. The blue contents page opens with a short upward movement. Broad alternating photographs let the reader follow the checks in the bay. Teko 570 compresses the cover titles and Onest 450 carries the explanations. Both are local Latin WOFF2 subsets. Pale lavender #E4E9FF, midnight #0C1333, ultramarine #243BE7, yellow #FFEB86 and cool white #FAFBFF.
+The site follows a driver’s view of the workshop in Kalba. Three swept vanes echo the shape of a dashboard vent. Alternating photographs show the checks in the bay. Teko 570 sets the titles and Onest 450 carries the explanations. Both are local Latin WOFF2 subsets.
+
+## Palette refinement, 12 Dec 2026
+
+The visit notes, final workshop step and contents drawer use soft steel. Contact actions sit on midnight navy above a graphite footer. The three footer columns, mobile folds and large fading wordmark retain the original [21st.dev Big Wordmark](https://21st.dev/@vilqor/components/wordmark-footer) structure. The only HTML addition is the midnight browser theme colour.
+
+| Token | sRGB | Use |
+|---|---|---|
+| Paper | #F8FAFC | Page background, text and header mark on dark surfaces |
+| Steel | #EDF1F7 | Visit notes, final step, audience, drawer and primary WhatsApp button |
+| Ink | #0F172A | Headings, links, closing section, gallery, browser chrome, preview and scrims |
+| Graphite | #1E293B | Secondary text, service directory, included work and footer |
+| Steel blue | #2B5B84 | Link underlines on light surfaces and floating WhatsApp button |
+| Light steel | #9DB7CF | Small labels, arrows, dark-surface underlines, wordmark and preview location |
+| Rule | #CBD5E1 | Dividers and device rim |
+
+The full-height covers retain the 80px navigation fade and the lower gradient confined to the heading. Both use midnight RGB channels at the original opacity stops. The middle stays unfiltered. Site typography, copy, pictures, crops, spacing, page order and the 1376px content grid are unchanged. The 4:5 steps alternate on desktop and stack image-first on phones.
 
 ## WCAG contrast
 
-| Element | FG | BG | Ratio | Needs | Pass |
-|---|---|---|---:|---:|---|
-| Body | ink #0c1333 | paper #e4e9ff | 15.04:1 | 4.5:1 | Yes |
-| Body | ink #0c1333 | sun #ffeb86 | 15.11:1 | 4.5:1 | Yes |
-| Titles | blue #243be7 | paper #e4e9ff | 6.10:1 | 4.5:1 | Yes |
-| Reversed | white #fafbff | blue #243be7 | 7.11:1 | 4.5:1 | Yes |
-| Reversed | white #fafbff | ink #0c1333 | 17.56:1 | 4.5:1 | Yes |
-| Highlight | sun #ffeb86 | blue #243be7 | 6.12:1 | 4.5:1 | Yes |
-| Highlight | sun #ffeb86 | ink #0c1333 | 15.11:1 | 4.5:1 | Yes |
+Palette refinement, 12 Dec 2026. Ratios use linearised sRGB relative luminance and unrounded values for pass decisions.
 
-Lowest specified text pair: blue on paper, 6.10:1.
+| Element | Foreground | Background | Ratio | AA minimum | Pass |
+|---|---|---|---:|---:|---|
+| Headings, links, FAQ and slide titles | ink #0F172A | paper #F8FAFC | 17.06:1 | 4.5:1 | Yes |
+| Drawer, visit bands, primary WhatsApp and slide titles | ink #0F172A | steel #EDF1F7 | 15.75:1 | 4.5:1 | Yes |
+| Body copy, answers, numbering and slide titles | graphite #1E293B | paper #F8FAFC | 13.98:1 | 4.5:1 | Yes |
+| Secondary copy, step numbers and drawer hover or focus | graphite #1E293B | steel #EDF1F7 | 12.91:1 | 4.5:1 | Yes |
+| Link underlines | accent #2B5B84 | paper #F8FAFC | 6.84:1 | 4.5:1 | Yes |
+| Link underlines | accent #2B5B84 | steel #EDF1F7 | 6.32:1 | 4.5:1 | Yes |
+| Gallery, closing text and links, preview and slides | paper #F8FAFC | ink #0F172A | 17.06:1 | 4.5:1 | Yes |
+| Services, included work, footer text and links, slides | paper #F8FAFC | graphite #1E293B | 13.98:1 | 4.5:1 | Yes |
+| Preview location, contact underlines, sheet location | light-steel #9DB7CF | ink #0F172A | 8.59:1 | 4.5:1 | Yes |
+| Footer labels, hover links, arrows and underlines | light-steel #9DB7CF | graphite #1E293B | 7.04:1 | 4.5:1 | Yes |
+| Primary WhatsApp hover | ink #0F172A | light-steel #9DB7CF | 8.59:1 | 4.5:1 | Yes |
+| Floating WhatsApp glyph | paper #F8FAFC | accent #2B5B84 | 6.84:1 | 4.5:1 | Yes |
+| Large footer wordmark, top | light-steel #9DB7CF at 75% | graphite #1E293B | 4.66:1 | 3:1 | Yes |
+| Large footer wordmark, base | light-steel #9DB7CF at 56% | graphite #1E293B | 3.26:1 | 3:1 | Yes |
+
+The lowest standard pair is accent on steel at 6.32:1.
+
+The large wordmark repeats the full business name above it and is hidden from assistive technology. Both ends of its continuous opacity mask pass the large-text threshold after compositing against graphite. The header name and all photo-backed text are measured separately in hero-contrast.md. Neutral #CBD5E1 rules separate sections and carry no text.
 
 ## Brand story (verified facts only)
 Al Saf Auto Electrical & A/C Repair is a car workshop in Kalba, Sharjah, on Abu Bakr Al Razi Street. Its name and public directory entries describe auto electrical work and the repair, refilling and installation of car air conditioning. The site presents it as a tidy, plainspoken workshop: tell us what the car is doing, we look, we test, we explain, we fix, we check the result, with every detail confirmed by message. Visitors can message on WhatsApp, call 055 856 7839 or find the workshop on Google Maps.
